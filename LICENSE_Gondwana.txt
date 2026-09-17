@@ -1,0 +1,1 @@
+Эта игра использует Gondwana Game Engine. Copyright (c) 2025 Michael Adkins. Лицензия: MIT.

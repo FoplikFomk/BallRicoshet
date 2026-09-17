@@ -1,0 +1,25 @@
+﻿<Window
+    x:Class="BallRicoshet.UI.MainWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Width="1280"
+    Height="720"
+    MinWidth="800"
+    MinHeight="450"
+    Title="Ball Ricochet"
+    Background="#101014"
+    WindowStartupLocation="CenterScreen">
+
+    <Grid>
+
+        <TextBlock
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Text="BALL RICOCHET"
+            FontSize="42"
+            FontWeight="Bold"
+            Foreground="White" />
+
+    </Grid>
+
+</Window>
