@@ -1,0 +1,358 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BallRicoshet.UI.MainMenuWindow"
+        Title="Ball Ricoshet"
+        Width="1920" Height="1080"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        CanResize="False"
+        Background="Black">
+
+	<Window.Styles>
+		<!-- ===== Стиль обычной кнопки меню ===== -->
+		<Style Selector="Button.menu">
+			<Setter Property="Width" Value="160"/>
+			<Setter Property="Height" Value="90"/>
+			<Setter Property="Background" Value="#CC0E1626"/>
+			<Setter Property="BorderBrush" Value="#4AD6FF"/>
+			<Setter Property="BorderThickness" Value="2"/>
+			<Setter Property="CornerRadius" Value="14"/>
+			<Setter Property="Foreground" Value="#EAF6FF"/>
+			<Setter Property="FontSize" Value="26"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+			<Setter Property="VerticalContentAlignment" Value="Center"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+
+		<!-- ===== Hover: подсветка рамки ===== -->
+		<Style Selector="Button.menu:pointerover /template/ ContentPresenter">
+			<Setter Property="Background" Value="#E6152540"/>
+			<Setter Property="BorderBrush" Value="#7FE8FF"/>
+		</Style>
+
+		<!-- ===== Нажатие: потемнение ===== -->
+		<Style Selector="Button.menu:pressed /template/ ContentPresenter">
+			<Setter Property="Background" Value="#CC030812"/>
+			<Setter Property="BorderBrush" Value="#2AA6CC"/>
+		</Style>
+
+		<!-- ===== Стиль главной кнопки PLAY ===== -->
+		<Style Selector="Button.play">
+			<Setter Property="Width" Value="200"/>
+			<Setter Property="Height" Value="90"/>
+			<Setter Property="Background" Value="#E6103A5C"/>
+			<Setter Property="BorderBrush" Value="#7FE8FF"/>
+			<Setter Property="BorderThickness" Value="3"/>
+			<Setter Property="CornerRadius" Value="16"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="FontSize" Value="34"/>
+			<Setter Property="FontWeight" Value="Bold"/>
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+			<Setter Property="VerticalContentAlignment" Value="Center"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+
+		<Style Selector="Button.play:pointerover /template/ ContentPresenter">
+			<Setter Property="Background" Value="#F0164E7A"/>
+			<Setter Property="BorderBrush" Value="#B0F2FF"/>
+		</Style>
+
+		<Style Selector="Button.play:pressed /template/ ContentPresenter">
+			<Setter Property="Background" Value="#CC0A2440"/>
+			<Setter Property="BorderBrush" Value="#4AD6FF"/>
+		</Style>
+
+		<!-- ===== Стиль крестика закрытия ===== -->
+		<Style Selector="Button.close">
+			<Setter Property="Width" Value="48"/>
+			<Setter Property="Height" Value="48"/>
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="BorderBrush" Value="#4AD6FF"/>
+			<Setter Property="BorderThickness" Value="2"/>
+			<Setter Property="CornerRadius" Value="24"/>
+			<Setter Property="Foreground" Value="#EAF6FF"/>
+			<Setter Property="FontSize" Value="24"/>
+			<Setter Property="FontWeight" Value="Bold"/>
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+			<Setter Property="VerticalContentAlignment" Value="Center"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+
+		<Style Selector="Button.close:pointerover /template/ ContentPresenter">
+			<Setter Property="Background" Value="#33FF6688"/>
+			<Setter Property="BorderBrush" Value="#FF88AA"/>
+		</Style>
+
+		<Style Selector="Button.close:pressed /template/ ContentPresenter">
+			<Setter Property="Background" Value="#66FF3366"/>
+			<Setter Property="BorderBrush" Value="#FF5577"/>
+		</Style>
+	</Window.Styles>
+
+	<Grid>
+		<!-- ================= ПАНЕЛЬ 1: SPLASH ================= -->
+		<Grid x:Name="SplashPanel" Background="Black">
+			<Image x:Name="SplashLogo"
+                   Source="avares://BallRicoshet/assets/splash.png"
+                   Stretch="Uniform"
+                   Width="420"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Opacity="0"
+                   RenderTransformOrigin="0.5,0.5">
+				<Image.RenderTransform>
+					<ScaleTransform ScaleX="0.85" ScaleY="0.85"/>
+				</Image.RenderTransform>
+			</Image>
+
+			<TextBlock x:Name="SplashStudioText"
+                       Text="FoplikGames"
+                       FontSize="64"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Margin="0,340,0,0"
+                       Opacity="0">
+				<TextBlock.Foreground>
+					<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+						<GradientStop Color="Cyan" Offset="0"/>
+						<GradientStop Color="Magenta" Offset="1"/>
+					</LinearGradientBrush>
+				</TextBlock.Foreground>
+				<TextBlock.RenderTransform>
+					<TranslateTransform Y="30"/>
+				</TextBlock.RenderTransform>
+			</TextBlock>
+		</Grid>
+
+		<!-- ================= ПАНЕЛЬ 2: LOADING ================= -->
+		<Grid x:Name="LoadingPanel" Background="Black" IsVisible="False">
+			<Image x:Name="LoadingBackground"
+                   Source="avares://BallRicoshet/assets/loading.png"
+                   Stretch="UniformToFill"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Stretch"/>
+
+			<Border Background="#80000000"/>
+
+			<Canvas HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,200"
+                    Width="640" Height="20">
+				<Border Canvas.Left="0" Canvas.Top="0"
+                        Width="640" Height="20"
+                        CornerRadius="10" Background="#202030"/>
+				<Border x:Name="LoadingProgressFill"
+                        Canvas.Left="0" Canvas.Top="0"
+                        Width="0" Height="20"
+                        CornerRadius="10" Background="#4AD6FF"/>
+			</Canvas>
+
+			<TextBlock x:Name="LoadingPercentText"
+                       Text="0%"
+                       FontSize="32"
+                       FontWeight="SemiBold"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                       Margin="0,0,0,140"/>
+
+			<TextBlock x:Name="LoadingStatusText"
+                       Text="Loading..."
+                       FontSize="20"
+                       Foreground="#C0C8D8"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                       Margin="0,0,0,100"/>
+		</Grid>
+
+		<!-- ================= ПАНЕЛЬ 3: MENU ================= -->
+		<Grid x:Name="MenuPanel" Background="Black" IsVisible="False">
+			<!-- Фон меню -->
+			<Image x:Name="MenuBackground"
+                   Source="avares://BallRicoshet/assets/menu_background.png"
+                   Stretch="UniformToFill"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Stretch"/>
+
+			<!-- Лёгкое затемнение фона, чтобы кнопки читались -->
+			<Border Background="#40000000"/>
+
+			<!-- PLAY — правый нижний угол -->
+			<Button x:Name="PlayButton"
+					Classes="play"
+					Content="PLAY"
+					HorizontalAlignment="Right"
+					VerticalAlignment="Bottom"
+					Margin="0,0,30,30"
+					Click="OnPlayClicked"/>
+
+			<!-- SETTINGS — правый верхний угол -->
+			<Button x:Name="SettingsButton"
+					Classes="menu"
+					Content="SETTINGS"
+					HorizontalAlignment="Right"
+					VerticalAlignment="Top"
+					Margin="0,30,30,0"
+					Click="OnSettingsClicked"/>
+
+			<!-- PROFILE — левый верхний угол -->
+			<Button x:Name="ProfileButton"
+                    Classes="menu"
+                    Content="PROFILE"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Margin="30,30,0,0"
+                    Click="OnProfileClicked"/>
+
+			<!-- SHOP — слева, вертикально ~25% -->
+			<Button x:Name="ShopButton"
+                    Classes="menu"
+                    Content="SHOP"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Margin="60,280,0,0"
+                    Click="OnShopClicked"/>
+
+			<!-- FIGHTERS — ниже магазина -->
+			<Button x:Name="FightersButton"
+                    Classes="menu"
+                    Content="FIGHTERS"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Margin="60,400,0,0"
+                    Click="OnFightersClicked"/>
+
+			<!-- LEADERBOARD — справа, вертикально ~25% -->
+			<Button x:Name="LeaderboardButton"
+                    Classes="menu"
+                    Content="LEADERBOARD"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,280,60,0"
+                    Click="OnLeaderboardClicked"/>
+
+			<!-- SERIES — ниже лидерборда -->
+			<Button x:Name="SeriesButton"
+                    Classes="menu"
+                    Content="SERIES"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,400,60,0"
+                    Click="OnSeriesClicked"/>
+		</Grid>
+
+		<!-- ================= ПАНЕЛИ-ЗАГЛУШКИ ================= -->
+
+		<!-- SHOP -->
+		<Grid x:Name="ShopPanel" Background="#0A1A2E" IsVisible="False">
+			<TextBlock Text="SHOP"
+                       FontSize="64"
+                       FontWeight="Bold"
+                       Foreground="#EAF6FF"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+			<Button Classes="close"
+                    Content="✕"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,30,30,0"
+                    Click="OnCloseShopClicked"/>
+		</Grid>
+
+		<!-- FIGHTERS -->
+		<Grid x:Name="FightersPanel" Background="#0C1F38" IsVisible="False">
+			<TextBlock Text="FIGHTERS"
+                       FontSize="64"
+                       FontWeight="Bold"
+                       Foreground="#EAF6FF"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+			<Button Classes="close"
+                    Content="✕"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,30,30,0"
+                    Click="OnCloseFightersClicked"/>
+		</Grid>
+
+		<!-- SERIES — модальное окно 800×600 по центру -->
+		<Grid x:Name="SeriesPanel" IsVisible="False">
+			<!-- Затемнение -->
+			<Border Background="#99000000"/>
+			<!-- Модальное окно -->
+			<Border Width="800" Height="600"
+                    Background="#102B48"
+                    BorderBrush="#4AD6FF"
+                    BorderThickness="3"
+                    CornerRadius="18"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+				<Grid>
+					<TextBlock Text="SERIES"
+                               FontSize="54"
+                               FontWeight="Bold"
+                               Foreground="#EAF6FF"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+					<Button Classes="close"
+                            Content="✕"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Margin="0,20,20,0"
+                            Click="OnCloseSeriesClicked"/>
+				</Grid>
+			</Border>
+		</Grid>
+
+		<!-- SETTINGS -->
+		<Grid x:Name="SettingsPanel" Background="#0A1A2E" IsVisible="False">
+			<TextBlock Text="SETTINGS"
+                       FontSize="64"
+                       FontWeight="Bold"
+                       Foreground="#EAF6FF"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+			<Button Classes="close"
+                    Content="✕"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,30,30,0"
+                    Click="OnCloseSettingsClicked"/>
+		</Grid>
+
+		<!-- PROFILE -->
+		<Grid x:Name="ProfilePanel" Background="#0C1F38" IsVisible="False">
+			<TextBlock Text="PROFILE"
+                       FontSize="64"
+                       FontWeight="Bold"
+                       Foreground="#EAF6FF"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+			<Button Classes="close"
+                    Content="✕"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,30,30,0"
+                    Click="OnCloseProfileClicked"/>
+		</Grid>
+
+		<!-- LEADERBOARD -->
+		<Grid x:Name="LeaderboardPanel" Background="#0A1A2E" IsVisible="False">
+			<TextBlock Text="LEADERBOARD"
+                       FontSize="64"
+                       FontWeight="Bold"
+                       Foreground="#EAF6FF"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+			<Button Classes="close"
+                    Content="✕"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,30,30,0"
+                    Click="OnCloseLeaderboardClicked"/>
+		</Grid>
+	</Grid>
+</Window>
