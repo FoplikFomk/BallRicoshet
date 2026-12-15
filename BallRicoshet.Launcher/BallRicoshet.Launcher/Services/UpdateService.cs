@@ -27,7 +27,7 @@ public sealed class UpdateService
 {
     // ⚠️ ЗАМЕНИ <user> и <repo> на свои GitHub-логин и репозиторий!
     private const string ManifestUrl =
-        "https://github.com/<Foplikfomk>/<BallRicoshet>/releases/latest/download/version.json";
+     "https://github.com/FoplikFomk/BallRicoshet/releases/latest/download/version.json";
 
     private readonly HttpClient _http;
     public string RootDir { get; }
