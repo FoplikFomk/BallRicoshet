@@ -1,0 +1,118 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BallRicoshet.UI.Panels.FightersPanel">
+
+	<Grid Background="#10131A">
+		<!-- Список всех бойцов -->
+		<ScrollViewer VerticalScrollBarVisibility="Auto" Margin="40,140,40,40">
+			<StackPanel Spacing="30">
+				<TextBlock Text="ВЫБОР БОЙЦА" FontSize="40" FontWeight="Bold" Foreground="#ECEFF5" HorizontalAlignment="Center"/>
+
+				<WrapPanel HorizontalAlignment="Center" Orientation="Horizontal">
+					<!-- Карточка Прузека -->
+					<Button Click="OnOpenPruzekDetails" Width="280" Height="360" Margin="10" Background="#171B26" BorderBrush="#2A3143" BorderThickness="2" CornerRadius="16">
+						<Grid>
+							<Image Source="avares://BallRicoshet/assets/fighters/pruzek_icon.png" Width="200" Height="200" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+							<!-- Сверху слева: Значок и Катки -->
+							<StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10">
+								<Image x:Name="PruzekTrophy" Source="avares://BallRicoshet/assets/ui/ranks/rank_0.png" Width="40" Height="40"/>
+								<TextBlock x:Name="PruzekMatches" Text="0" FontSize="20" Foreground="White" Margin="5,0,0,0" VerticalAlignment="Center"/>
+							</StackPanel>
+
+							<!-- Снизу справа: Имя -->
+							<TextBlock Text="ПРУЗЕК" FontSize="24" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10"/>
+						</Grid>
+					</Button>
+
+					<!-- Карточка Брукса -->
+					<Button Click="OnOpenBrooksDetails" Width="280" Height="360" Margin="10" Background="#171B26" BorderBrush="#2A3143" BorderThickness="2" CornerRadius="16">
+						<Grid>
+							<Image Source="avares://BallRicoshet/assets/fighters/brooks_icon.png" Width="200" Height="200" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+							<StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10">
+								<Image x:Name="BrooksTrophy" Source="avares://BallRicoshet/assets/ui/ranks/rank_0.png" Width="40" Height="40"/>
+								<TextBlock x:Name="BrooksMatches" Text="0" FontSize="20" Foreground="White" Margin="5,0,0,0" VerticalAlignment="Center"/>
+							</StackPanel>
+							<TextBlock Text="БРУКС" FontSize="24" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10"/>
+						</Grid>
+					</Button>
+					<Button Click="OnOpenReikoDetails" Width="280" Height="360" Margin="10" Background="#171B26" BorderBrush="#2A3143" BorderThickness="2" CornerRadius="16">
+						<Grid>
+							<Image Source="avares://BallRicoshet/assets/fighters/reiko_icon.png" Width="200" Height="200" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+							<StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10">
+								<Image x:Name="ReikoTrophy" Source="avares://BallRicoshet/assets/ui/ranks/rank_0.png" Width="40" Height="40"/>
+								<TextBlock x:Name="ReikoMatches" Text="0" FontSize="20" Foreground="White" Margin="5,0,0,0" VerticalAlignment="Center"/>
+							</StackPanel>
+							<TextBlock Text="РЕЙКО" FontSize="24" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10"/>
+						</Grid>
+					</Button>
+				</WrapPanel>
+			</StackPanel>
+		</ScrollViewer>
+
+		<!-- ПАНЕЛЬ ДЕТАЛЕЙ БОЙЦА (ШАБЛОН) -->
+		<Grid x:Name="FighterDetailOverlay" IsVisible="False" Background="#10131A" ZIndex="100">
+			<Grid ColumnDefinitions="*, Auto, *" Margin="100,100,100,100">
+
+				<!-- Левая часть: Кнопки и инфо -->
+				<StackPanel Grid.Column="0" VerticalAlignment="Bottom" Spacing="12">
+					<TextBlock x:Name="DetailName" Text="Прузек" FontSize="40" FontWeight="Bold" Foreground="White"/>
+					<TextBlock x:Name="DetailClass" Text="Assassin" FontSize="24" Foreground="#8993AA"/>
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<Image x:Name="DetailTrophy" Source="avares://BallRicoshet/assets/ui/ranks/rank_0.png" Width="40" Height="40"/>
+						<TextBlock x:Name="DetailMatches" Text="Боёв: 0" FontSize="20" Foreground="White" VerticalAlignment="Center"/>
+					</StackPanel>
+
+					<TextBlock Text="Способность на E:" FontSize="18" Foreground="#8993AA"/>
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<Button x:Name="Ability1Btn" Tag="ability1" Click="OnPick" FontSize="16" Padding="14,8" CornerRadius="8"/>
+						<Button x:Name="Ability2Btn" Tag="ability2" Click="OnPick" FontSize="16" Padding="14,8" CornerRadius="8"/>
+					</StackPanel>
+
+					<TextBlock Text="Пассивка:" FontSize="18" Foreground="#8993AA"/>
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<Button x:Name="Passive1Btn" Tag="passive1" Click="OnPick" FontSize="16" Padding="14,8" CornerRadius="8"/>
+						<Button x:Name="Passive2Btn" Tag="passive2" Click="OnPick" FontSize="16" Padding="14,8" CornerRadius="8"/>
+						<TextBlock x:Name="PassiveDesc" FontSize="15" Foreground="#8993AA" TextWrapping="Wrap" MaxWidth="420"/>
+					</StackPanel>
+
+					<TextBlock Text="Гаджет (F):" FontSize="18" Foreground="#8993AA"/>
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<Button x:Name="Gadget1Btn" Tag="gadget1" Click="OnPick" FontSize="16" Padding="14,8" CornerRadius="8"/>
+						<Button x:Name="Gadget2Btn" Tag="gadget2" Click="OnPick" FontSize="16" Padding="14,8" CornerRadius="8"/>
+					</StackPanel>
+
+					<StackPanel Orientation="Horizontal" Spacing="12" Margin="0,10,0,0">
+						<Button Content="ВЫБРАТЬ" Click="OnSelectCurrentFighter" Background="#4ADE80" Foreground="Black" FontWeight="Bold" FontSize="24" Padding="20,15" CornerRadius="10"/>
+						<Button Content="ОПРОБОВАТЬ" Click="OnTrainClicked" Background="#7C93FF" Foreground="White" FontWeight="Bold" FontSize="24" Padding="20,15" CornerRadius="10"/>
+					</StackPanel>
+				</StackPanel>
+
+				<!-- Центр: Большая картинка -->
+				<Image x:Name="DetailFighterImage" Grid.Column="1" Width="700" Height="700" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+				<Image x:Name="DetailAnimImage" Grid.Column="1" Width="700" Height="700" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+
+				<!-- Правая часть: Характеристики -->
+				<Border Grid.Column="2" Background="#171B26" CornerRadius="16" Padding="20" VerticalAlignment="Center">
+					<StackPanel Spacing="15">
+						<TextBlock Text="ХАРАКТЕРИСТИКИ" FontSize="24" FontWeight="Bold" Foreground="#E3B341" HorizontalAlignment="Center"/>
+						<Grid ColumnDefinitions="Auto, *">
+							<TextBlock Text="Здоровье:" FontSize="20" Foreground="White"/>
+							<TextBlock x:Name="DetailHp" Grid.Column="1" Text="8000" FontSize="20" Foreground="White" HorizontalAlignment="Right"/>
+						</Grid>
+						<Grid ColumnDefinitions="Auto, *">
+							<TextBlock Text="Урон:" FontSize="20" Foreground="White"/>
+							<TextBlock x:Name="DetailDamage" Grid.Column="1" Text="1500" FontSize="20" Foreground="White" HorizontalAlignment="Right"/>
+						</Grid>
+						<Grid ColumnDefinitions="Auto, *">
+							<TextBlock Text="Скорость:" FontSize="20" Foreground="White"/>
+							<TextBlock x:Name="DetailSpeed" Grid.Column="1" Text="6.5" FontSize="20" Foreground="White" HorizontalAlignment="Right"/>
+						</Grid>
+						<TextBlock x:Name="DetailUltName" Text="Ульта: Невидимка" FontSize="20" Foreground="#B06CFF" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+					</StackPanel>
+				</Border>
+			</Grid>
+			<Button Content="← НАЗАД" Click="OnCloseDetails" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,140,0,0" Background="#2A3143" Foreground="White" FontWeight="Bold" FontSize="24" Padding="16,10" CornerRadius="8"/>
+			<Button Content="X" Click="OnCloseDetails" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="20" Background="#DD5257" Foreground="White" FontWeight="Bold" FontSize="30" Padding="10" CornerRadius="8"/>
+		</Grid>
+	</Grid>
+</UserControl>

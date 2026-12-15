@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BallRicoshet.UI.Controls.BoxesWidget">
+
+    <Border Background="#CC1A1E28"
+            BorderBrush="Black"
+            BorderThickness="2"
+            CornerRadius="10"
+            Padding="12,8"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            Margin="0,0,30,30">
+        <StackPanel Orientation="Vertical" Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <Image x:Name="Box1" Width="40" Height="40"/>
+                <Image x:Name="Box2" Width="40" Height="40"/>
+                <Image x:Name="Box3" Width="40" Height="40"/>
+            </StackPanel>
+            <TextBlock x:Name="TimerText"
+                       Text="00:00:00"
+                       FontSize="14"
+                       Foreground="#AABBCC"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Border>
+</UserControl>

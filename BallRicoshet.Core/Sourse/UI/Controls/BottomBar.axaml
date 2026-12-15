@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BallRicoshet.UI.Controls.BottomBar">
+
+	<Grid HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,30">
+		<!-- PLAY по центру -->
+		<Button x:Name="PlayButton"
+                Classes="play"
+                Click="OnPlayClick">
+			<StackPanel Orientation="Vertical" Spacing="2"
+                        HorizontalAlignment="Center" VerticalAlignment="Center">
+				<Image x:Name="PlayIcon" Width="30" Height="30"/>
+				<TextBlock Text="PLAY"
+                           FontSize="15"
+                           FontWeight="Bold"
+                           Foreground="#151821"
+                           HorizontalAlignment="Center"/>
+			</StackPanel>
+		</Button>
+	</Grid>
+</UserControl>

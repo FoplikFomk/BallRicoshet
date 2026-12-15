@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AssemblyName>BallRicoshet</AssemblyName>
+		<RootNamespace>BallRicoshet</RootNamespace>
+		<RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<AvaloniaResource Include="assets/fonts/**" />
+		<AvaloniaResource Include="assets/maps/**" />
+		<AvaloniaResource Include="assets/tiles/**" />
+		<AvaloniaResource Include="assets/fx/**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Avalonia" Version="11.3.13" />
+		<PackageReference Include="Avalonia.Controls.ColorPicker" Version="11.3.13" />
+		<PackageReference Include="Avalonia.Desktop" Version="11.3.13" />
+		<PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.13" />
+		<PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.13" />
+		<PackageReference Include="Gondwana" Version="2.4.3" />
+		<PackageReference Include="Gondwana.Hosting" Version="2.4.3" />
+		<PackageReference Include="Gondwana.Avalonia" Version="2.4.3" />
+		<PackageReference Include="Gondwana.Avalonia.Hosting" Version="2.4.3" />
+		<PackageReference Include="LiteNetLib" Version="2.1.5" />
+		<PackageReference Include="NAudio.WinMM" Version="2.3.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<AvaloniaResource Include="..\assets\**\*" Link="assets\%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+	<ItemGroup>
+		<AvaloniaResource Include="assets\fighters\*.png" />
+	</ItemGroup>
+
+</Project>

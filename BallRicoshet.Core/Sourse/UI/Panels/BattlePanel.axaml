@@ -1,0 +1,121 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:battle="using:BallRicoshet.UI.Battle"
+             x:Class="BallRicoshet.UI.Panels.BattlePanel"
+             Background="#0B0E14">
+
+	<Grid RowDefinitions="*, Auto">
+
+		<!-- ================= АРЕНА ================= -->
+		<Grid Grid.Row="0" Grid.RowSpan="2">
+			<battle:ArenaView x:Name="Arena"/>
+			<Border x:Name="SkillInfoPanel" IsVisible="False" IsHitTestVisible="False"
+					HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,140"
+					Background="#E610131A" BorderBrush="#2A3143" BorderThickness="2"
+					CornerRadius="12" Padding="28,16" MaxWidth="760">
+				<StackPanel Spacing="6">
+					<TextBlock x:Name="SkillInfoTitle" FontSize="28" FontWeight="Bold" Foreground="White"/>
+					<TextBlock x:Name="SkillInfoMeta" FontSize="20" FontWeight="SemiBold" Foreground="#E3B341"/>
+					<TextBlock x:Name="SkillInfoDesc" FontSize="22" Foreground="#DDE3F0" TextWrapping="Wrap"/>
+				</StackPanel>
+			</Border>
+			<Border x:Name="SearchingPanel" Background="#EE10131A" IsVisible="False" ZIndex="100">
+				<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="18">
+					<TextBlock Text="ПОИСК ИГРЫ..." Foreground="White" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center"/>
+					<TextBlock Text="Ищем соперника..." Foreground="Yellow" FontSize="24" HorizontalAlignment="Center"/>
+					<TextBlock x:Name="AutoBotText" Foreground="#8993AA" FontSize="18" HorizontalAlignment="Center"/>
+					<TextBlock x:Name="BotHintText" Foreground="#E3B341" FontSize="20" HorizontalAlignment="Center"/>
+					<Button x:Name="BotButton" Content="ИГРАТЬ С БОТОМ" IsVisible="False" HorizontalAlignment="Center"
+							Background="#7C93FF" Foreground="White" FontWeight="Bold" FontSize="20"
+							Padding="40,12" CornerRadius="10" Click="OnPlayBotClicked"/>
+					<Button Content="ОТМЕНА" HorizontalAlignment="Center" Background="#2A3143" Foreground="White"
+							FontWeight="Bold" Padding="30,8" CornerRadius="8" Click="OnSurrenderClicked"/>
+				</StackPanel>
+			</Border>
+
+			<Border HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,12,0,0" Background="#AA10131A"
+		CornerRadius="10" Padding="24,6" IsHitTestVisible="False">
+				<StackPanel Orientation="Horizontal" Spacing="28">
+					<TextBlock x:Name="MyKillsText" Text="0" Foreground="#5AC8FF" FontSize="30" FontWeight="Bold"/>
+					<TextBlock x:Name="TimerText" Text="10:00" Foreground="White" FontSize="30" FontWeight="Bold"/>
+					<TextBlock x:Name="EnemyKillsText" Text="0" Foreground="#FF5A64" FontSize="30" FontWeight="Bold"/>
+				</StackPanel>
+			</Border>
+			<TextBlock x:Name="PingText" IsHitTestVisible="False" Foreground="#8993AA" FontSize="18"
+		   HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,16,0"/>
+			<TextBlock x:Name="RespawnText" IsVisible="False" IsHitTestVisible="False" Foreground="White" FontSize="36"
+					   FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+			<!-- Экран результата боя -->
+			<Border x:Name="ResultOverlay" Background="#CC05070B" IsVisible="False">
+				<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="24">
+					<TextBlock x:Name="ResultText" FontSize="72" FontWeight="Black" Foreground="White"
+                               HorizontalAlignment="Center"/>
+					<Button Content="В МЕНЮ" HorizontalAlignment="Center" Background="#7C93FF" Foreground="White"
+                            FontWeight="Bold" FontSize="20" Padding="40,12" CornerRadius="10"
+                            Click="OnSurrenderClicked"/>
+				</StackPanel>
+			</Border>
+		</Grid>
+
+		<!-- ================= HUD: 3 отдельные панели ================= -->
+		<Grid Grid.Row="1" VerticalAlignment="Bottom" Margin="14,0,14,12"
+			  ColumnDefinitions="Auto,*,Auto">
+
+			<!-- 1. Боец игрока -->
+			<Border Grid.Column="0" Background="#EE151821" BorderBrush="#2A3143" BorderThickness="2"
+					CornerRadius="14" Padding="14" VerticalAlignment="Bottom">
+				<StackPanel Spacing="10" Width="360">
+					<StackPanel Orientation="Horizontal" Spacing="14">
+						<Border x:Name="PortraitBorder" Width="96" Height="96" CornerRadius="14" ClipToBounds="True"
+								Background="#7C93FF" BorderBrush="#E3B341" BorderThickness="2">
+							<Image x:Name="PortraitImage" Stretch="UniformToFill"/>
+						</Border>
+						<StackPanel VerticalAlignment="Center" Width="240" Spacing="5">
+							<TextBlock x:Name="NickText" Text="Pruzek" Foreground="White" FontSize="20" FontWeight="Bold"/>
+							<Grid>
+								<ProgressBar x:Name="HpBar" Height="22" Minimum="0" Maximum="8000" Value="8000"
+											 Foreground="#4CAF50" Background="#1D2230"/>
+								<TextBlock x:Name="HpText" HorizontalAlignment="Center" VerticalAlignment="Center"
+										   Foreground="White" FontSize="13" FontWeight="Bold" IsHitTestVisible="False"/>
+							</Grid>
+							<WrapPanel x:Name="StatusRow" MinHeight="32"/>
+						</StackPanel>
+					</StackPanel>
+					<Border Height="1" Background="#2A3143"/>
+					<Grid ColumnDefinitions="*,*,*">
+						<StackPanel Grid.Column="0" HorizontalAlignment="Center">
+							<TextBlock Text="СКОРОСТЬ" FontSize="11" Foreground="#8993AA" HorizontalAlignment="Center"/>
+							<TextBlock x:Name="StatSpeedText" FontSize="18" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+						</StackPanel>
+						<StackPanel Grid.Column="1" HorizontalAlignment="Center">
+							<TextBlock Text="ДАЛЬНОСТЬ" FontSize="11" Foreground="#8993AA" HorizontalAlignment="Center"/>
+							<TextBlock x:Name="StatRangeText" FontSize="18" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+						</StackPanel>
+						<StackPanel Grid.Column="2" HorizontalAlignment="Center">
+							<TextBlock Text="РЕГЕН" FontSize="11" Foreground="#8993AA" HorizontalAlignment="Center"/>
+							<TextBlock x:Name="StatRegenText" FontSize="18" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+						</StackPanel>
+					</Grid>
+				</StackPanel>
+			</Border>
+
+			<!-- 2. Способности -->
+			<StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" Spacing="6">
+				<TextBlock x:Name="StatusText" Foreground="Yellow" FontSize="16" HorizontalAlignment="Center"
+						   IsHitTestVisible="False"/>
+				<Border Background="#EE151821" BorderBrush="#2A3143" BorderThickness="2"
+						CornerRadius="14" Padding="14">
+					<StackPanel x:Name="SkillBar" Orientation="Horizontal" Spacing="14"/>
+				</Border>
+			</StackPanel>
+
+			<!-- 3. Выход -->
+			<Border Grid.Column="2" Background="#EE151821" BorderBrush="#2A3143" BorderThickness="2"
+					CornerRadius="14" Padding="14" VerticalAlignment="Bottom">
+				<Button Content="SURRENDER" Background="#DD5257" Foreground="White" FontWeight="Bold"
+						Padding="20,10" CornerRadius="8" Click="OnSurrenderClicked"/>
+			</Border>
+		</Grid>
+	</Grid>
+</UserControl>

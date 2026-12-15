@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BallRicoshet.UI.Panels.LeaderboardPanel">
+
+    <Grid Background="#10131A">
+        <TextBlock Text="Leaderboard"
+                   FontSize="64" FontWeight="Bold"
+                   Foreground="#ECEFF5"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Grid>
+</UserControl>

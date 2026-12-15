@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "735864438430",
+    "firebase_url": "https://ballricoshet-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "ballricoshet",
+    "storage_bucket": "ballricoshet.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:735864438430:android:e1f86f7dc41ad3551b058f",
+        "android_client_info": {
+          "package_name": "com.foplik.ballricoshet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBg6DmsA8SqNagCqT09hAxwkSsNjlbZgs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:735864438430:android:200bd245af2235211b058f",
+        "android_client_info": {
+          "package_name": "com.foplikgames.ballricoshet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBg6DmsA8SqNagCqT09hAxwkSsNjlbZgs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

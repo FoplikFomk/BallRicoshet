@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BallRicoshet.UI.Panels.MenuPanel">
+
+    <Grid>
+        <Image Source="avares://BallRicoshet/assets/ui/backgrounds/menu_background.png" Stretch="UniformToFill"/>
+        <Border Background="#6610131A"/>
+
+        <Border HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,180,0,0" Background="#171B26" BorderBrush="#2A3143" BorderThickness="1" CornerRadius="12" Padding="30,15">
+            <StackPanel Orientation="Horizontal" Spacing="15">
+                <TextBlock x:Name="FighterNameText" Text="PRUZEK" FontSize="35" FontWeight="Bold" Foreground="#ECEFF5" VerticalAlignment="Center"/>
+				<Image x:Name="FighterRankImage" Width="44" Height="44" Stretch="Uniform" VerticalAlignment="Center"/>
+				<TextBlock x:Name="FighterLevelText" Text="0" FontSize="26" FontWeight="Bold" Foreground="#8993AA" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+		<Border x:Name="FighterClickArea" Width="600" Height="800" Background="Transparent"
+				HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,100,0,0"
+				Cursor="Hand" PointerPressed="OnFighterClicked"/>
+        <!-- PLAY button (отодвинут от низа и правого края) -->
+        <Button x:Name="PlayBtn" Classes="play" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,120,120" Click="OnPlayClicked">
+            <TextBlock Text="PLAY" FontSize="42" FontWeight="Black" Foreground="#151821" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Button>
+
+        <!-- SERIES button (отодвинут от левого края) -->
+        <Button x:Name="SeriesBtn" Classes="series" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="120,0,0,0" Click="OnSeriesClicked">
+            <StackPanel Orientation="Vertical" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Image x:Name="SeriesIcon" Width="60" Height="60"/>
+                <TextBlock x:Name="SeriesButtonText" Text="SERIES: 0" FontSize="20" FontWeight="Bold" Foreground="#ECEFF5" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Button>
+		<!-- Оверлей для анимации (без затемнения) -->
+		<Grid x:Name="SelectionAnimOverlay" IsVisible="False" IsHitTestVisible="False" ZIndex="999">
+			<Image x:Name="SelectionAnimImage"
+				   Width="900" Height="900"
+				   Stretch="Uniform"
+				   HorizontalAlignment="Center"
+				   VerticalAlignment="Center"/>
+		</Grid>
+    </Grid>
+</UserControl>

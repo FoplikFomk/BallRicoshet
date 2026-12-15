@@ -1,0 +1,165 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<!-- =====================================================
+	     Общая палитра (используется во всех стилях ниже)
+	     Тёмный, спокойный UI. Никакого неона/глоу — только
+	     плоские заливки, тонкие бордеры, один акцентный цвет.
+	===================================================== -->
+	<Styles.Resources>
+		<SolidColorBrush x:Key="BgPanel">#181C27</SolidColorBrush>
+		<SolidColorBrush x:Key="BgPanelHover">#1F2430</SolidColorBrush>
+		<SolidColorBrush x:Key="BgPanelPressed">#12151E</SolidColorBrush>
+		<SolidColorBrush x:Key="BorderColor">#2A3040</SolidColorBrush>
+		<SolidColorBrush x:Key="BorderStrong">#3A4356</SolidColorBrush>
+		<SolidColorBrush x:Key="TextPrimary">#ECEFF5</SolidColorBrush>
+		<SolidColorBrush x:Key="TextSecondary">#8993AA</SolidColorBrush>
+		<SolidColorBrush x:Key="AccentGold">#E3B341</SolidColorBrush>
+		<SolidColorBrush x:Key="AccentGoldPressed">#C79A34</SolidColorBrush>
+		<SolidColorBrush x:Key="Danger">#DD5257</SolidColorBrush>
+		<SolidColorBrush x:Key="DangerHover">#E86A6F</SolidColorBrush>
+	</Styles.Resources>
+
+	<!-- ========== Кнопка-вкладка (неактивная) ========== -->
+	<Style Selector="Button.tab">
+		<Setter Property="Width" Value="140"/>
+		<Setter Property="Height" Value="80"/>
+		<Setter Property="Padding" Value="10,6"/>
+		<Setter Property="Background" Value="{StaticResource BgPanel}"/>
+		<Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="CornerRadius" Value="10"/>
+		<Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+		<Setter Property="FontSize" Value="13"/>
+		<Setter Property="FontWeight" Value="SemiBold"/>
+		<Setter Property="HorizontalContentAlignment" Value="Center"/>
+		<Setter Property="VerticalContentAlignment" Value="Center"/>
+		<Setter Property="Cursor" Value="Hand"/>
+	</Style>
+
+	<Style Selector="Button.tab:pointerover">
+		<Setter Property="Background" Value="{StaticResource BgPanelHover}"/>
+		<Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+	</Style>
+
+	<Style Selector="Button.tab:pressed">
+		<Setter Property="Background" Value="{StaticResource BgPanelPressed}"/>
+	</Style>
+
+	<!-- ========== Кнопка-вкладка (активная) ========== -->
+	<Style Selector="Button.tab.active">
+		<Setter Property="Background" Value="{StaticResource BgPanelHover}"/>
+		<Setter Property="BorderBrush" Value="{StaticResource AccentGold}"/>
+		<Setter Property="BorderThickness" Value="1,1,1,3"/>
+		<Setter Property="Foreground" Value="{StaticResource AccentGold}"/>
+	</Style>
+
+	<!-- ========== Кнопка PLAY (главная) ========== -->
+	<Style Selector="Button.play">
+		<Setter Property="Width" Value="220"/>
+		<Setter Property="Height" Value="76"/>
+		<Setter Property="Padding" Value="0"/>
+		<Setter Property="Background" Value="{StaticResource AccentGold}"/>
+		<Setter Property="BorderBrush" Value="#00000000"/>
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="CornerRadius" Value="16"/>
+		<Setter Property="Cursor" Value="Hand"/>
+		<Setter Property="HorizontalContentAlignment" Value="Center"/>
+		<Setter Property="VerticalContentAlignment" Value="Center"/>
+	</Style>
+
+	<Style Selector="Button.play:pointerover">
+		<Setter Property="Opacity" Value="0.92"/>
+	</Style>
+
+	<Style Selector="Button.play:pressed">
+		<Setter Property="Background" Value="{StaticResource AccentGoldPressed}"/>
+	</Style>
+
+	<!-- ========== Кнопка СЕРИЯ (стрик) ========== -->
+	<Style Selector="Button.series">
+		<Setter Property="Width" Value="96"/>
+		<Setter Property="Height" Value="96"/>
+		<Setter Property="Padding" Value="0"/>
+		<Setter Property="Background" Value="{StaticResource BgPanel}"/>
+		<Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="CornerRadius" Value="14"/>
+		<Setter Property="Cursor" Value="Hand"/>
+	</Style>
+
+	<Style Selector="Button.series:pointerover">
+		<Setter Property="Background" Value="{StaticResource BgPanelHover}"/>
+		<Setter Property="BorderBrush" Value="{StaticResource BorderStrong}"/>
+	</Style>
+
+	<Style Selector="Button.series:pressed">
+		<Setter Property="Background" Value="{StaticResource BgPanelPressed}"/>
+	</Style>
+
+	<!-- ========== Кнопка-крестик (закрыть модалку) ========== -->
+	<Style Selector="Button.close">
+		<Setter Property="Width" Value="40"/>
+		<Setter Property="Height" Value="40"/>
+		<Setter Property="Padding" Value="0"/>
+		<Setter Property="Background" Value="#00000000"/>
+		<Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="CornerRadius" Value="10"/>
+		<Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+		<Setter Property="FontSize" Value="16"/>
+		<Setter Property="FontWeight" Value="SemiBold"/>
+		<Setter Property="HorizontalContentAlignment" Value="Center"/>
+		<Setter Property="VerticalContentAlignment" Value="Center"/>
+		<Setter Property="Cursor" Value="Hand"/>
+	</Style>
+
+	<Style Selector="Button.close:pointerover">
+		<Setter Property="Background" Value="{StaticResource Danger}"/>
+		<Setter Property="BorderBrush" Value="{StaticResource Danger}"/>
+		<Setter Property="Foreground" Value="White"/>
+	</Style>
+
+	<Style Selector="Button.close:pressed">
+		<Setter Property="Background" Value="{StaticResource DangerHover}"/>
+	</Style>
+
+	<!-- ========== Мелкая иконочная кнопка (шестерёнка/цвет ника) ========== -->
+	<Style Selector="Button.iconGhost">
+		<Setter Property="Width" Value="36"/>
+		<Setter Property="Height" Value="36"/>
+		<Setter Property="Padding" Value="0"/>
+		<Setter Property="Background" Value="{StaticResource BgPanel}"/>
+		<Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="CornerRadius" Value="8"/>
+		<Setter Property="Cursor" Value="Hand"/>
+	</Style>
+
+	<Style Selector="Button.iconGhost:pointerover">
+		<Setter Property="Background" Value="{StaticResource BgPanelHover}"/>
+		<Setter Property="BorderBrush" Value="{StaticResource BorderStrong}"/>
+	</Style>
+
+	<!-- ========== Вторичная кнопка (напр. "Настройка карты") ========== -->
+	<Style Selector="Button.secondary">
+		<Setter Property="Height" Value="44"/>
+		<Setter Property="Padding" Value="16,0"/>
+		<Setter Property="Background" Value="{StaticResource BgPanel}"/>
+		<Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="CornerRadius" Value="10"/>
+		<Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+		<Setter Property="FontSize" Value="14"/>
+		<Setter Property="FontWeight" Value="SemiBold"/>
+		<Setter Property="HorizontalContentAlignment" Value="Center"/>
+		<Setter Property="VerticalContentAlignment" Value="Center"/>
+		<Setter Property="Cursor" Value="Hand"/>
+	</Style>
+
+	<Style Selector="Button.secondary:pointerover">
+		<Setter Property="Background" Value="{StaticResource BgPanelHover}"/>
+		<Setter Property="BorderBrush" Value="{StaticResource AccentGold}"/>
+	</Style>
+
+</Styles>

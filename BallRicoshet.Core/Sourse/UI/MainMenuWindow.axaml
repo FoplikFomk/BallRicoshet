@@ -1,0 +1,454 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:BallRicoshet.UI.Controls"
+             xmlns:panels="using:BallRicoshet.UI.Panels"
+             xmlns:c="using:BallRicoshet.UI.Controls"
+             x:Class="BallRicoshet.UI.MainMenuWindow"
+             Background="Black">
+
+	<!-- Убрали костыльные стили, так как шрифт теперь задается глобально в App.axaml и MainActivity.cs -->
+
+	<UserControl.Resources>
+		<SolidColorBrush x:Key="Bg.Root">#10131A</SolidColorBrush>
+		<SolidColorBrush x:Key="Bg.Panel">#171B26</SolidColorBrush>
+		<SolidColorBrush x:Key="Bg.PanelAlt">#1D2230</SolidColorBrush>
+		<SolidColorBrush x:Key="Bg.Card">#20263A</SolidColorBrush>
+		<SolidColorBrush x:Key="Bg.ProfilePanel">#0B1428</SolidColorBrush>
+		<SolidColorBrush x:Key="Border.Default">#2A3143</SolidColorBrush>
+		<SolidColorBrush x:Key="Border.Strong">#3A4356</SolidColorBrush>
+		<SolidColorBrush x:Key="Text.Primary">#ECEFF5</SolidColorBrush>
+		<SolidColorBrush x:Key="Text.Secondary">#8993AA</SolidColorBrush>
+		<SolidColorBrush x:Key="Text.Muted">#5C6478</SolidColorBrush>
+		<SolidColorBrush x:Key="Accent.Gold">#E3B341</SolidColorBrush>
+		<SolidColorBrush x:Key="Accent.Blue">#7C93FF</SolidColorBrush>
+		<SolidColorBrush x:Key="Danger">#DD5257</SolidColorBrush>
+	</UserControl.Resources>
+
+	<Grid Background="Black">
+		<!-- Оборачиваем всё в DesignScaler, как просил Claude -->
+		<Viewbox Stretch="Uniform">
+			<Grid Width="1920" Height="1080">
+
+				<!-- ========== SPLASH ========== -->
+				<Grid x:Name="SplashPanel" Background="Black">
+					<Image x:Name="SplashLogo"
+						   Source="avares://BallRicoshet/assets/ui/splash.png"
+						   Stretch="Uniform" Width="420"
+						   HorizontalAlignment="Center" VerticalAlignment="Center"
+						   Opacity="0" RenderTransformOrigin="0.5,0.5">
+						<Image.RenderTransform>
+							<ScaleTransform ScaleX="0.85" ScaleY="0.85"/>
+						</Image.RenderTransform>
+					</Image>
+
+					<TextBlock x:Name="SplashStudioText"
+							   Text="FoplikGames"
+							   FontSize="64" FontWeight="Bold"
+							   HorizontalAlignment="Center" VerticalAlignment="Center"
+							   Margin="0,340,0,0" Opacity="0">
+						<TextBlock.Foreground>
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+								<GradientStop Color="Cyan" Offset="0"/>
+								<GradientStop Color="Magenta" Offset="1"/>
+							</LinearGradientBrush>
+						</TextBlock.Foreground>
+						<TextBlock.RenderTransform>
+							<TranslateTransform Y="30"/>
+						</TextBlock.RenderTransform>
+					</TextBlock>
+				</Grid>
+
+				<!-- ========== LOADING ========== -->
+				<Grid x:Name="LoadingPanel" Background="Black" IsVisible="False">
+					<Image x:Name="LoadingBackground"
+						   Source="avares://BallRicoshet/assets/ui/loading.png"
+						   Stretch="UniformToFill"
+						   HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+
+					<Border HorizontalAlignment="Center" VerticalAlignment="Bottom"
+							Margin="0,0,0,180" Width="700" Height="40"
+							Background="#202030" BorderBrush="#2A3143"
+							BorderThickness="2" CornerRadius="20">
+						<Canvas>
+							<Border x:Name="LoadingProgressFill"
+									Canvas.Left="0" Canvas.Top="0"
+									Width="0" Height="36"
+									Background="#E3B341" CornerRadius="18"/>
+						</Canvas>
+					</Border>
+
+					<TextBlock x:Name="LoadingPercentText"
+							   Text="0%"
+							   FontSize="24" FontWeight="Bold"
+							   Foreground="White"
+							   HorizontalAlignment="Center" VerticalAlignment="Bottom"
+							   Margin="0,0,0,188"/>
+
+					<TextBlock x:Name="LoadingStatusText"
+							   Text="Loading..."
+							   FontSize="18"
+							   Foreground="#ECEFF5"
+							   HorizontalAlignment="Center" VerticalAlignment="Bottom"
+							   Margin="0,0,0,120"/>
+				</Grid>
+
+				<!-- ========== NICKNAME ENTRY ========== -->
+				<Grid x:Name="NicknamePanel" IsVisible="False" Background="#10131A" ZIndex="200">
+					<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+						<TextBlock Text="ENTER NICKNAME"
+								   FontSize="40" FontWeight="Bold"
+								   Foreground="#ECEFF5" HorizontalAlignment="Center"/>
+
+						<TextBox x:Name="NicknameTextBox"
+								 Width="500" Height="70" FontSize="24" MaxLength="16"
+								 Watermark="Nickname (2-16 chars)"
+								 Background="#171B26" BorderBrush="#2A3143"
+								 Foreground="#ECEFF5" CornerRadius="12"
+								 HorizontalContentAlignment="Center"/>
+
+						<TextBlock x:Name="NicknameError"
+								   FontSize="16" Foreground="#DD5257"
+								   HorizontalAlignment="Center"/>
+
+						<Button x:Name="NicknameConfirmBtn"
+								Width="280" Height="70"
+								Background="#E3B341" BorderThickness="0"
+								CornerRadius="12" Foreground="#151821"
+								FontSize="20" FontWeight="Bold"
+								HorizontalAlignment="Center" Cursor="Hand"
+								Click="OnNicknameConfirm">
+							<TextBlock Text="CONFIRM" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Button>
+
+						<Button x:Name="LoginBtn"
+								Width="280" Height="54"
+								Background="#1D2230" BorderBrush="#2A3143"
+								BorderThickness="1" CornerRadius="10"
+								Foreground="#ECEFF5" FontSize="16" FontWeight="SemiBold"
+								HorizontalAlignment="Center" Cursor="Hand"
+								Click="OnLoginClicked"
+								Content="SIGN IN"/>
+					</StackPanel>
+				</Grid>
+
+				<!-- ========== MAIN SCENE ========== -->
+				<Grid x:Name="MainScenePanel" IsVisible="False">
+
+					<!-- Привязываем TopBar к безопасной зоне (вырезу камеры), чтобы он не уезжал под чёлку -->
+					<ui:TopBar x:Name="TopBar" VerticalAlignment="Top"
+           HorizontalAlignment="Stretch" ZIndex="10"/>
+
+					<panels:MenuPanel x:Name="MenuPanel" IsVisible="True"/>
+					<panels:ShopPanel x:Name="ShopPanel" IsVisible="False"/>
+					<panels:FightersPanel x:Name="FightersPanel" IsVisible="False"/>
+					<panels:LeaderboardPanel x:Name="LeaderboardPanel" IsVisible="False"/>
+					<panels:SettingsPanel x:Name="SettingsPanel" IsVisible="False"/>
+
+					<!-- ==================== PROFILE ==================== -->
+					<Grid x:Name="ProfilePanel" IsVisible="False" ZIndex="100" Background="#0B1428">
+						<Grid ColumnDefinitions="500,*,Auto" Margin="40,140,40,40">
+							<StackPanel Grid.Column="0" Spacing="20">
+								<Grid ColumnDefinitions="80,*,Auto,Auto">
+									<Button Grid.Column="0" Width="80" Height="80"
+											Padding="0" Background="#1F2430"
+											BorderBrush="#3A4356" BorderThickness="2"
+											CornerRadius="40" Cursor="Hand"
+											Click="OnChangeIconClicked">
+										<Image x:Name="ProfileAvatarImage" Width="80" Height="80"
+											   Stretch="UniformToFill"/>
+									</Button>
+
+									<StackPanel Grid.Column="1" VerticalAlignment="Center"
+												Margin="16,0,0,0" Spacing="4">
+										<TextBlock x:Name="ProfileNickText" Text="..."
+												   FontSize="26" FontWeight="Bold"
+												   Foreground="#FFFFFF"/>
+										<TextBlock x:Name="ProfileIdText" Text="ID: ..."
+												   FontSize="14" Foreground="#8993AA"/>
+									</StackPanel>
+
+									<Button Grid.Column="2" Classes="iconGhost"
+											Width="44" Height="44" Margin="8,0,0,0"
+											Click="OnChangeColorClicked">
+										<Ellipse x:Name="ProfileColorDot" Width="20" Height="20" Fill="#E3B341"/>
+									</Button>
+
+									<Button Grid.Column="3" Classes="iconGhost"
+											Width="44" Height="44" Margin="8,0,0,0"
+											Click="OnChangeNicknameClicked">
+										<TextBlock Text="edit" FontSize="14" Foreground="#ECEFF5"/>
+									</Button>
+								</Grid>
+
+								<Border Background="#171B26" BorderBrush="#2A3143"
+										BorderThickness="1" CornerRadius="16" Padding="14">
+									<StackPanel Spacing="12">
+										<Border CornerRadius="12" ClipToBounds="True"
+												Background="#1D2230" Height="380">
+											<Grid>
+												<Image x:Name="ProfileFighterImage"
+													   Stretch="Uniform" Margin="20"/>
+											</Grid>
+										</Border>
+
+										<Button x:Name="ProfileCustomizeCardBtn"
+												Classes="cardAction"
+												Content="CUSTOMIZE CARD"
+												HorizontalAlignment="Stretch"
+												Click="OnCustomizeCardClicked"/>
+									</StackPanel>
+								</Border>
+
+								<TextBlock x:Name="ProfileErrorText"
+										   FontSize="14" Foreground="#DD5257"
+										   HorizontalAlignment="Center"/>
+							</StackPanel>
+
+							<Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="40,0,0,0">
+								<Button Grid.Row="0" Classes="close" Content="×"
+										HorizontalAlignment="Right" VerticalAlignment="Top"
+										Click="OnCloseProfileClicked"/>
+
+								<ScrollViewer Grid.Row="1" Margin="0,60,0,0"
+											  VerticalScrollBarVisibility="Auto">
+									<StackPanel Spacing="28">
+										<StackPanel Spacing="12">
+											<TextBlock Text="RATING" FontSize="18" FontWeight="Bold"
+													   Foreground="#8993AA"/>
+											<UniformGrid Columns="2" Rows="1">
+												<Border Background="#171B26" BorderBrush="#2A3143"
+														BorderThickness="1" CornerRadius="12"
+														Padding="20,16" Margin="0,0,10,0">
+													<StackPanel Spacing="6">
+														<TextBlock Text="CURRENT" FontSize="12"
+																   Foreground="#5C6478"/>
+														<TextBlock x:Name="RatingCurrentText"
+																   Text="Recruit"
+																   FontSize="20" FontWeight="Bold"
+																   Foreground="#ECEFF5"/>
+													</StackPanel>
+												</Border>
+												<Border Background="#171B26" BorderBrush="#2A3143"
+														BorderThickness="1" CornerRadius="12"
+														Padding="20,16">
+													<StackPanel Spacing="6">
+														<TextBlock Text="RECORD" FontSize="12"
+																   Foreground="#5C6478"/>
+														<TextBlock x:Name="RatingRecordText"
+																   Text="Best MMR: 0"
+																   FontSize="20" FontWeight="Bold"
+																   Foreground="#ECEFF5"/>
+													</StackPanel>
+												</Border>
+											</UniformGrid>
+										</StackPanel>
+
+										<StackPanel Spacing="12">
+											<TextBlock Text="MODES" FontSize="18" FontWeight="Bold"
+													   Foreground="#8993AA"/>
+											<UniformGrid Columns="2" Rows="2">
+												<Border Background="#171B26" BorderBrush="#2A3143"
+														BorderThickness="1" CornerRadius="12"
+														Padding="20,16" Margin="0,0,10,10">
+													<StackPanel Spacing="6">
+														<TextBlock Text="ENDLESS" FontSize="12"
+																   Foreground="#5C6478"/>
+														<TextBlock x:Name="ModeEndlessText"
+																   Text="Endless: 0"
+																   FontSize="20" FontWeight="Bold"
+																   Foreground="#ECEFF5"/>
+													</StackPanel>
+												</Border>
+												<Border Background="#171B26" BorderBrush="#2A3143"
+														BorderThickness="1" CornerRadius="12"
+														Padding="20,16" Margin="0,0,0,10">
+													<StackPanel Spacing="6">
+														<TextBlock Text="BOSS RUSH" FontSize="12"
+																   Foreground="#5C6478"/>
+														<TextBlock x:Name="ModeBossRushText"
+																   Text="Boss Rush: -"
+																   FontSize="20" FontWeight="Bold"
+																   Foreground="#ECEFF5"/>
+													</StackPanel>
+												</Border>
+												<Border Background="#171B26" BorderBrush="#2A3143"
+														BorderThickness="1" CornerRadius="12"
+														Padding="20,16" Margin="0,0,10,0">
+													<StackPanel Spacing="6">
+														<TextBlock Text="DUEL MMR" FontSize="12"
+																   Foreground="#5C6478"/>
+														<TextBlock x:Name="ModeDuelMmrText"
+																   Text="MMR: -"
+																   FontSize="20" FontWeight="Bold"
+																   Foreground="#ECEFF5"/>
+													</StackPanel>
+												</Border>
+												<Border Background="#171B26" BorderBrush="#2A3143"
+														BorderThickness="1" CornerRadius="12"
+														Padding="20,16">
+													<StackPanel Spacing="6">
+														<TextBlock Text="MATCHES" FontSize="12"
+																   Foreground="#5C6478"/>
+														<TextBlock x:Name="ModeMatchesText"
+																   Text="Matches: 0"
+																   FontSize="20" FontWeight="Bold"
+																   Foreground="#ECEFF5"/>
+													</StackPanel>
+												</Border>
+											</UniformGrid>
+										</StackPanel>
+
+										<StackPanel Spacing="12">
+											<TextBlock Text="ACCOUNT" FontSize="18" FontWeight="Bold"
+													   Foreground="#8993AA"/>
+											<UniformGrid Columns="2" Rows="1">
+												<Border Background="#171B26" BorderBrush="#2A3143"
+														BorderThickness="1" CornerRadius="12"
+														Padding="20,16" Margin="0,0,10,0">
+													<StackPanel Spacing="6">
+														<TextBlock Text="PLAYTIME" FontSize="12"
+																   Foreground="#5C6478"/>
+														<TextBlock x:Name="AccountPlaytimeText"
+																   Text="0 min"
+																   FontSize="20" FontWeight="Bold"
+																   Foreground="#ECEFF5"/>
+													</StackPanel>
+												</Border>
+												<Border Background="#171B26" BorderBrush="#2A3143"
+														BorderThickness="1" CornerRadius="12"
+														Padding="20,16">
+													<StackPanel Spacing="6">
+														<TextBlock Text="CREATED" FontSize="12"
+																   Foreground="#5C6478"/>
+														<TextBlock x:Name="AccountCreatedText"
+																   Text="-"
+																   FontSize="20" FontWeight="Bold"
+																   Foreground="#ECEFF5"/>
+													</StackPanel>
+												</Border>
+											</UniformGrid>
+										</StackPanel>
+									</StackPanel>
+								</ScrollViewer>
+							</Grid>
+						</Grid>
+						<Border x:Name="ColorPickerOverlay" IsVisible="False" ZIndex="50" Background="#B3000000">
+							<Border Width="460" Background="#171B26" BorderBrush="#2A3143" BorderThickness="1"
+									CornerRadius="16" Padding="20"
+									HorizontalAlignment="Center" VerticalAlignment="Center">
+								<StackPanel Spacing="14">
+									<TextBlock Text="NICKNAME COLOR" FontSize="18" FontWeight="Bold" Foreground="#8993AA"
+											   HorizontalAlignment="Center"/>
+
+									<TextBlock x:Name="ColorPreviewText" Text="Nickname" FontSize="30" FontWeight="Bold"
+											   Foreground="White" HorizontalAlignment="Center"/>
+
+									<ColorView x:Name="NickColorView"
+											   ColorSpectrumShape="Ring"
+											   IsAlphaEnabled="False" IsAlphaVisible="False"
+											   IsColorPaletteVisible="False"
+											   HorizontalAlignment="Center"/>
+
+									<WrapPanel x:Name="ColorPresets" HorizontalAlignment="Center"/>
+
+									<Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+										<Button Grid.Column="0" Content="CANCEL" HorizontalAlignment="Stretch"
+												HorizontalContentAlignment="Center" Background="#2A3143" Foreground="White"
+												FontWeight="Bold" Padding="0,12" CornerRadius="10"
+												Click="OnCancelNickColor"/>
+										<Button Grid.Column="1" Content="APPLY" HorizontalAlignment="Stretch"
+												HorizontalContentAlignment="Center" Background="#E3B341" Foreground="#151821"
+												FontWeight="Bold" Padding="0,12" CornerRadius="10"
+												Click="OnApplyNickColor"/>
+									</Grid>
+								</StackPanel>
+							</Border>
+						</Border>
+						<Border x:Name="NickChangeOverlay" IsVisible="False" ZIndex="60" Background="#B3000000">
+							<Border Width="460" Background="#171B26" BorderBrush="#2A3143" BorderThickness="1"
+									CornerRadius="16" Padding="20"
+									HorizontalAlignment="Center" VerticalAlignment="Center">
+								<StackPanel Spacing="14">
+									<TextBlock Text="CHANGE NICKNAME" FontSize="18" FontWeight="Bold" Foreground="#8993AA"
+											   HorizontalAlignment="Center"/>
+									<TextBox x:Name="NickChangeBox" MaxLength="16" FontSize="22" Watermark="Nickname (2-16 chars)"
+											 Background="#1D2230" Foreground="#ECEFF5" HorizontalContentAlignment="Center"/>
+									<TextBlock x:Name="NickChangeInfo" FontSize="16" Foreground="#E3B341"
+											   HorizontalAlignment="Center" TextWrapping="Wrap"/>
+									<TextBlock x:Name="NickChangeError" FontSize="14" Foreground="#DD5257"
+											   HorizontalAlignment="Center"/>
+									<Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+										<Button Grid.Column="0" Content="CANCEL" HorizontalAlignment="Stretch"
+												HorizontalContentAlignment="Center" Background="#2A3143" Foreground="White"
+												FontWeight="Bold" Padding="0,12" CornerRadius="10"
+												Click="OnNickChangeCancel"/>
+										<Button Grid.Column="1" Content="CONFIRM" HorizontalAlignment="Stretch"
+												HorizontalContentAlignment="Center" Background="#E3B341" Foreground="#151821"
+												FontWeight="Bold" Padding="0,12" CornerRadius="10"
+												Click="OnNickChangeConfirm"/>
+									</Grid>
+								</StackPanel>
+							</Border>
+						</Border>
+					</Grid>
+
+					<!-- ==================== DAILY SERIES ==================== -->
+					<Grid x:Name="SeriesPanel" IsVisible="False" ZIndex="100">
+						<Border Background="#B310131A"/>
+						<Border Width="800" Height="600"
+								Background="#171B26" BorderBrush="#2A3143"
+								BorderThickness="1" CornerRadius="18"
+								HorizontalAlignment="Center" VerticalAlignment="Center">
+							<Grid>
+								<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+									<TextBlock Text="DAILY SERIES" FontSize="36" FontWeight="Bold"
+											   Foreground="#ECEFF5" HorizontalAlignment="Center"/>
+									<TextBlock x:Name="SeriesPanelText" Text="Streak: 0"
+											   FontSize="28" FontWeight="Bold"
+											   Foreground="#E3B341" HorizontalAlignment="Center"/>
+									<Button x:Name="ClaimDailyBtn"
+											Width="280" Height="70"
+											Background="#E3B341" BorderThickness="0"
+											CornerRadius="12" Foreground="#151821"
+											FontSize="20" FontWeight="Bold"
+											Content="CLAIM"
+											HorizontalAlignment="Center"
+											Click="OnClaimDailyClicked"/>
+									<TextBlock x:Name="DailyRewardText"
+											   FontSize="18" Foreground="#ECEFF5"
+											   HorizontalAlignment="Center"/>
+								</StackPanel>
+
+								<Button Classes="close" Content="×"
+										HorizontalAlignment="Right" VerticalAlignment="Top"
+										Margin="0,20,20,0"
+										Click="OnCloseSeriesClicked"/>
+							</Grid>
+						</Border>
+					</Grid>
+				</Grid>
+				<panels:BattlePanel x:Name="BattlePanel" IsVisible="False"/>
+			</Grid>
+		</Viewbox>
+		<TextBlock x:Name="FpsText" IsVisible="False" IsHitTestVisible="False" ZIndex="1000"
+           HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12,8,0,0"
+           FontSize="18" FontWeight="Bold" Foreground="#4ADE80" Text="FPS: --"/>
+		<Border x:Name="UpdatePanel" IsVisible="False" Background="#F205070B" ZIndex="1000">
+			<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+				<TextBlock x:Name="UpdateTitle" Text="ПРОВЕРКА ВЕРСИИ..." FontSize="44" FontWeight="Black"
+						   Foreground="White" HorizontalAlignment="Center"/>
+				<TextBlock x:Name="UpdateText" FontSize="24" Foreground="#E3B341" HorizontalAlignment="Center"/>
+				<StackPanel x:Name="UpdateButtons" IsVisible="False" Spacing="20">
+					<TextBlock Text="Скачай новую версию в одном из мест:" FontSize="20"
+							   Foreground="#8993AA" HorizontalAlignment="Center"/>
+					<StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center">
+						<Button x:Name="UpdTgBtn" Content="TELEGRAM КАНАЛ" Background="#2AABEE" Foreground="White"
+								FontWeight="Bold" FontSize="22" Padding="40,14" CornerRadius="10"/>
+						<Button x:Name="UpdItchBtn" Content="ITCH.IO" Background="#FA5C5C" Foreground="White"
+								FontWeight="Bold" FontSize="22" Padding="40,14" CornerRadius="10"/>
+					</StackPanel>
+				</StackPanel>
+			</StackPanel>
+		</Border>
+	</Grid>
+</UserControl>

@@ -1,0 +1,82 @@
+ПРОЕКТ: BallRicoshet (BLR). PC-игра, 2D top-down экшен-дуэль 1v1 (онлайн + бот)
+на C# / .NET 8 / Avalonia 11.3.13. Автор — соло-разработчик.
+
+ПРАВИЛА ОТВЕТА: русский язык, коротко, без воды. Только готовый код или чёткие диффы
+«файл → найди → замени». Не переписывай файлы, которые не менялись. Если для задачи не
+хватает файла — перечисли какие нужны (по путям из карты ниже) и не пиши код наугад.
+Сначала коротко отметь баги и риски в присланном коде, потом решение.
+
+СТЕК
+- Avalonia 11.3.13 (Fluent), свой движок Gondwana (Gondwana.Avalonia.Rendering,
+  Gondwana.Drawing.Direct.Particles).
+- Решение: BallRicoshet.Core (вся логика и UI), BallRicoshet.Desktop (запуск, win-x64),
+  BallRicoshet.Android (позже). Новые NuGet-пакеты ставить и в Core, и в Desktop.
+- Сервер: отдельный ASP.NET WebSocket-проект (в этом решении его нет), хостинг Render
+  (засыпает 30–60 сек).
+- Облако: Firebase Auth (анонимный вход по REST, refresh-токен хранится локально) +
+  Firestore REST. Профиль: users/{uid}/profile/main.
+- UI: Avalonia XAML + code-behind, база 1920x1080 (Viewbox), панели переключаются через IsVisible.
+
+СУТЬ ИГРЫ
+Арена 32x18 клеток (клетка 50, мир 1600x900, левая половина карты зеркалится вправо).
+Бойцы — шарики со своим набором: атака (ЛКМ), способности E и R, гаджет F, ульта Q
+(заряжается попаданиями), 2 пассивки и 2 гаджета на выбор. Движение WASD. У каждого бойца
+есть бот. Сейчас два бойца: Pruzek (ассасин, стрелок, невидимость) и Brooks (танк,
+ближний бой, арена-ульта). Спрайты бойцов — готовые PNG (Def.Sprite), тело фигурами
+не рисуется.
+
+ГЛАВНАЯ ФИШКА
+Дуэль бойцов с уникальной механикой на лёгком «движке бойцов»: новый боец =
+XDef : FighterDef + XBot : BotController + (при необходимости) новые статусы.
+Онлайн: HP авторитетно считает сервер, клиенты шлют ввод (NetCodec) ~30 раз/сек.
+
+КАРТА ФАЙЛОВ (корень C:\Users\timoh\Desktop\BallRicoshet)
+Ядро боя — BallRicoshet.Core\Sourse\Core\:
+  Vec2.cs, Fighter.cs (состояние бойца, таймеры, статусы), FighterDef.cs (абстрактные
+  правила бойца), BattleTypes.cs (FighterInput, IFighterController, Wall, Volley,
+  Projectile, FogZone, FloatingText, Particle), BattleWorld.cs (вся симуляция),
+  ArenaMap.cs (карта, спавны), BotController.cs (база бота), PlayerController.cs,
+  NetworkController.cs, LocalNetController.cs, NetworkManager.cs, NetCodec.cs
+Бойцы — Sourse\UI\Battle\Fighters\:
+  PruzekDef.cs, PruzekBot.cs, BrooksDef.cs, BrooksBot.cs, FighterRegistry.cs,
+  StatusEffects.cs (единая точка баффов/дебаффов для иконок над бойцом)
+Отрисовка и бой — Sourse\UI\Panels\:
+  ArenaView.cs (DrawingContext, иконки статусов, ауры), BattlePanel.axaml/.cs (поиск
+  соперника, кнопка боя с ботом, HUD, цикл по RequestAnimationFrame), SkillTile.cs
+Меню — Sourse\UI\:
+  MainMenuWindow.axaml/.cs (splash, загрузка, ник, вкладки, профиль, серия, выбор цвета
+  ника, F3 — FPS, F11 — полный экран, автосохранение)
+Панели — Sourse\UI\Panels\:
+  MenuPanel, FightersPanel (выбор бойца/пассивки/гаджета), ShopPanel, LeaderboardPanel,
+  SettingsPanel (.axaml + .axaml.cs у каждой)
+Контролы — Sourse\UI\Controls\:
+  TopBar, BottomBar, BoxesWidget (.axaml + .cs), DesignScaler.cs
+Стили — Sourse\UI\Styles\AppButtonStyles.axaml; App.axaml/.cs в корне Core
+Системы — Sourse\Systems\:
+  PlayerSession.cs (текущий профиль, SaveAsync: локально + облако), UserProfile.cs,
+  StreakSystem.cs (ежедневная серия, UTC), FirebaseAuthService.cs,
+  FirebaseDatabaseService.cs, DeviceIdentity.cs, LocalProfileStore.cs
+Прочее: Sourse\Game\BallRicoshetGame.cs (старый режим на движке Gondwana),
+  Sourse\Game\Fighters\ShieldHelper.cs, BallRicoshet.Desktop\Program.cs (запуск ПК),
+  BallRicoshet.Android\MainActivity.cs
+
+ПРАВИЛА, КОТОРЫЕ НЕЛЬЗЯ ЛОМАТЬ
+1. Урон только через ApplyDamage / DealSplashDamage / DealMeleeDamage, лечение только
+   через HealFighter. Онлайн урон отправляет только клиент с Id=="local" (SendHit),
+   итоговое HP присылает сервер. Тики урона (поджог) хранят источник (BurnSource).
+2. Соперник на моём клиенте симулируется по пакетам ввода (NetworkController), поэтому
+   механики должны быть детерминированы от ввода и позиции.
+3. Id бойцов строго "pruzek" и "brooks" (не "pruzhek"). Пассивки "passive1/2",
+   гаджеты "gadget1/2". Новый боец — добавить id в FighterRegistry, FightersPanel
+   и BattlePanel.BotPool.
+4. def.OnUpdate вызывается в UpdateFighter ОДИН раз за кадр.
+5. Новые статусы добавлять в StatusEffects.Collect — иконки и ауры работают сами.
+6. Даты в Firestore только UTC (Ts()/TryParseUtc), без DateTime.MinValue в формате "o".
+7. Не использовать PublishTrimmed (ломает Avalonia). Сборка: dotnet publish
+   BallRicoshet.Desktop, win-x64, self-contained, single file.
+8. Токен Firebase хранится в %LocalAppData%\BallRicoshet\firebase_token.txt, не в папке игры.
+
+МОЯ ЗАДАЧА СЕЙЧАС:
+<пиши здесь>
+
+(Нужные файлы прикладываю к сообщению. Если файла не хватает — скажи, какого.)

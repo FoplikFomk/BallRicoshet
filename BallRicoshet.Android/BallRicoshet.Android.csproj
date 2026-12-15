@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net8.0-android</TargetFramework>
+		<SupportedOSPlatformVersion>21</SupportedOSPlatformVersion>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<ApplicationId>com.foplikgames.ballricoshet</ApplicationId>
+		<ApplicationVersion>1</ApplicationVersion>
+		<ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
+
+		<EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+		<AndroidStoreUncompressedFileExtensions>.dll;.so;.a;.png;.jpg;.jpeg</AndroidStoreUncompressedFileExtensions>
+		<AndroidLinkMode>SdkOnly</AndroidLinkMode>
+		<AndroidEnableAssemblyCompression>true</AndroidEnableAssemblyCompression>
+		<AndroidPackageFormat>apk</AndroidPackageFormat>
+		<RunAOTCompilation>false</RunAOTCompilation>
+		<AndroidUseSharedRuntime>false</AndroidUseSharedRuntime>
+		<AndroidFastDeploymentType>None</AndroidFastDeploymentType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Avalonia.Android" Version="11.3.13" />
+		<PackageReference Include="Avalonia.ReactiveUI" Version="11.3.9" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\BallRicoshet.Core\BallRicoshet.Core.csproj" />
+	</ItemGroup>
+
+</Project>

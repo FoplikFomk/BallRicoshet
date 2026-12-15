@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BallRicoshet.UI.Panels.SettingsPanel">
+
+    <Grid Background="#10131A">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+            <TextBlock Text="Setting"
+                       FontSize="48" FontWeight="Bold"
+                       Foreground="#ECEFF5"
+                       HorizontalAlignment="Center" Margin="0,0,0,40"/>
+
+            <Button Content="Link Mail"
+                    Width="400" Height="70"
+                    Background="#1D2230" BorderBrush="#2A3143"
+                    BorderThickness="1" CornerRadius="12"
+                    Foreground="#ECEFF5" FontSize="20" FontWeight="SemiBold"
+                    Click="OnLinkEmailClicked"/>
+
+            <Button Content="Sign In to Account"
+                    Width="400" Height="70"
+                    Background="#1D2230" BorderBrush="#2A3143"
+                    BorderThickness="1" CornerRadius="12"
+                    Foreground="#ECEFF5" FontSize="20" FontWeight="SemiBold"
+                    Click="OnSignInClicked"/>
+			<StackPanel Width="400" Spacing="6" Margin="0,20,0,0">
+				<TextBlock Text="Music" Foreground="#8993AA" FontSize="16"/>
+				<Slider x:Name="MusicSlider" Minimum="0" Maximum="100" Value="50"/>
+				<TextBlock Text="Sounds and voices" Foreground="#8993AA" FontSize="16" Margin="0,10,0,0"/>
+				<Slider x:Name="SfxSlider" Minimum="0" Maximum="100" Value="80"/>
+			</StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

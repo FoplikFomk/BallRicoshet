@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BallRicoshet.UI.Controls.TopBar"
+             Height="100" VerticalAlignment="Top">
+
+	<UserControl.Styles>
+		<Style Selector="TextBlock">
+			<Setter Property="FontFamily" Value="Segoe UI, sans-serif"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="FontWeight" Value="Bold"/>
+			<Setter Property="VerticalAlignment" Value="Center"/>
+		</Style>
+		<Style Selector="Button.ghost">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="Padding" Value="0"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Focusable" Value="False"/>
+		</Style>
+	</UserControl.Styles>
+
+	<Border Background="Black" BorderBrush="#222" BorderThickness="0,0,0,2">
+		<Grid ColumnDefinitions="Auto, *, Auto" Margin="20,0">
+
+			<!-- ЛЕВАЯ ЧАСТЬ: Профиль и ник + Валюта -->
+			<StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Spacing="20">
+				<Button Classes="ghost" x:Name="AvatarBtn" Click="OnAvatarClick">
+					<Image Source="avares://BallRicoshet/assets/ui/icons/icon_profile.png" Width="70" Height="70" Stretch="Uniform"/>
+				</Button>
+
+				<TextBlock x:Name="NickText" Text="Player" FontSize="24"/>
+
+				<StackPanel Orientation="Horizontal" Spacing="20" Margin="30,0,0,0">
+					<StackPanel Orientation="Horizontal" Spacing="8">
+						<Image Source="avares://BallRicoshet/assets/ui/icons/icon_coin.png" Width="30" Height="30" Stretch="Uniform"/>
+						<TextBlock x:Name="CoinText" Text="0" FontSize="22"/>
+					</StackPanel>
+					<StackPanel Orientation="Horizontal" Spacing="8">
+						<Image Source="avares://BallRicoshet/assets/ui/icons/icon_crystal.png" Width="30" Height="30" Stretch="Uniform"/>
+						<TextBlock x:Name="CrystalText" Text="0" FontSize="22"/>
+					</StackPanel>
+				</StackPanel>
+			</StackPanel>
+
+			<!-- ЦЕНТР: 5 кнопок -->
+			<StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+				<Button Classes="ghost" x:Name="TabShop" Click="OnTabShop">
+					<Image Source="avares://BallRicoshet/assets/ui/buttons/btn_shop.png" Height="45" Stretch="Uniform"/>
+				</Button>
+				<Button Classes="ghost" x:Name="TabFighters" Click="OnTabFighters">
+					<Image Source="avares://BallRicoshet/assets/ui/buttons/btn_fights.png" Height="45" Stretch="Uniform"/>
+				</Button>
+				<Button Classes="ghost" x:Name="TabMenu" Click="OnTabMenu">
+					<Image Source="avares://BallRicoshet/assets/ui/buttons/btn_menu.png" Height="45" Stretch="Uniform"/>
+				</Button>
+				<Button Classes="ghost" x:Name="TabLeaderboard" Click="OnTabLeaderboard">
+					<Image Source="avares://BallRicoshet/assets/ui/buttons/btn_top.png" Height="45" Stretch="Uniform"/>
+				</Button>
+				<Button Classes="ghost" x:Name="TabSettings" Click="OnTabSettings">
+					<Image Source="avares://BallRicoshet/assets/ui/buttons/btn_setup.png" Height="45" Stretch="Uniform"/>
+				</Button>
+			</StackPanel>
+
+			<!-- ПРАВАЯ ЧАСТЬ: пустая (для симметрии) -->
+			<StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="20">
+				<!-- Место для будущих кнопок (например, Discord) -->
+			</StackPanel>
+		</Grid>
+	</Border>
+</UserControl>
